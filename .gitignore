@@ -1,0 +1,19 @@
+# Node.js
+node_modules/
+dist/
+
+# Laravel
+/vendor
+.env
+/storage/*.key
+/public/storage
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
