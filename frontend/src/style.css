@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-text-secondary/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent/50;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface/80 backdrop-blur-xl border border-white/5 rounded-2xl;
+  }
+
+  .glow-border {
+    @apply border border-accent/20 hover:border-accent/50 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-black font-semibold px-6 py-3 rounded-xl 
+           hover:shadow-glow-lg hover:scale-105 transition-all duration-300
+           active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-surface text-text-primary font-semibold px-6 py-3 rounded-xl 
+           border border-white/10 hover:border-accent/30 hover:bg-surfaceHover
+           transition-all duration-300;
+  }
+
+  .input-field {
+    @apply w-full bg-surface border border-white/10 rounded-xl px-4 py-3 
+           text-text-primary placeholder:text-text-secondary/50
+           focus:outline-none focus:border-accent focus:shadow-glow
+           transition-all duration-300;
+  }
+
+  .stat-card {
+    @apply glass-card p-6 hover:shadow-card transition-all duration-300
+           hover:-translate-y-1;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-text-primary mb-6;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  }
+
+  .text-glow-subtle {
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  }
+}
